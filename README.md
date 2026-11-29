@@ -248,5 +248,3 @@ Không đưa SHA-256/tên/đường dẫn/nhãn vào vector. Không dùng EMBER 
 | BLOCKED_ENVIRONMENT | Đặt PELAB_PYTHON đúng 3.11 x64; giữ venv cũ và chọn PELAB_VENV mới; xem windows-python.md |
 | Schema đã tồn tại khác hash | Không ghi đè tự động. Kiểm tra source/versions/model rồi mới chủ động inspect-schema --replace |
 | npm.ps1 bị chặn | Dùng npm.cmd hoặc các script .cmd từ PowerShell |
-
-Tham khảo thêm [schema](docs/schema.md), [threat model](docs/threat-model.md), [tái lập](docs/reproducibility.md), [ma trận nghiệm thu](docs/requirements-matrix.md), [kế hoạch 10 tuần](docs/ten-weeks.md) và [nguồn](docs/references.md).
