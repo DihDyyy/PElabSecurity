@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provenance DikeDataset feature-only; không chứa vector hoặc mẫu",
+  "type": "object",
+  "required": ["dataset", "source_id", "source", "prepared_by", "prepared_at", "label_source", "label_policy", "schema_id", "schema_hash"],
+  "properties": {
+    "dataset": {"const": "DikeDataset"},
+    "source_id": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "prepared_by": {"type": "string", "minLength": 1},
+    "prepared_at": {"type": "string", "minLength": 1},
+    "label_source": {"type": "string", "minLength": 1},
+    "label_policy": {"type": "object", "description": "Phải bằng label_policy trong configs/research.json của lượt nhập"},
+    "schema_id": {"const": "pe_fusion5_v1"},
+    "schema_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "order": {"const": "schema"},
+    "feature_names": {"type": "array", "items": {"type": "string"}, "description": "Nếu có phải đúng toàn bộ tên/thứ tự của schema"}
+  },
+  "anyOf": [{"required": ["order"]}, {"required": ["feature_names"]}]
+}

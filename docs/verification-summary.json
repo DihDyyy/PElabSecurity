@@ -1,0 +1,144 @@
+{
+  "checked_at": "2026-10-31T05:42:25.164395+00:00",
+  "python_used_for_software_tests": "3.14.0",
+  "target_python": "3.11 x64",
+  "software_test_versions": {
+    "fastapi": "0.128.0",
+    "starlette": "0.50.0",
+    "pydantic": "2.13.4",
+    "pydantic_core": "2.46.4",
+    "uvicorn": "0.40.0",
+    "python-multipart": "0.0.32",
+    "numpy": "2.4.4",
+    "pefile": "2024.8.26"
+  },
+  "pytest": {
+    "passed": 34,
+    "skipped": 2,
+    "failed_or_errors": 0
+  },
+  "vitest": {
+    "passed": 7,
+    "failed": 0,
+    "success": true
+  },
+  "cli_help": [
+    {
+      "command": "show-config",
+      "exit_code": 0
+    },
+    {
+      "command": "inspect-schema",
+      "exit_code": 0
+    },
+    {
+      "command": "audit-dike",
+      "exit_code": 0
+    },
+    {
+      "command": "extract-dike",
+      "exit_code": 0
+    },
+    {
+      "command": "prepare-ember",
+      "exit_code": 0
+    },
+    {
+      "command": "split",
+      "exit_code": 0
+    },
+    {
+      "command": "train",
+      "exit_code": 0
+    },
+    {
+      "command": "evaluate",
+      "exit_code": 0
+    },
+    {
+      "command": "global-shap",
+      "exit_code": 0
+    },
+    {
+      "command": "latency",
+      "exit_code": 0
+    },
+    {
+      "command": "ablation",
+      "exit_code": 0
+    },
+    {
+      "command": "reduce",
+      "exit_code": 0
+    },
+    {
+      "command": "verify-equivalence",
+      "exit_code": 0
+    },
+    {
+      "command": "check-model",
+      "exit_code": 0
+    },
+    {
+      "command": "readiness",
+      "exit_code": 0
+    },
+    {
+      "command": "serve",
+      "exit_code": 0
+    },
+    {
+      "command": "export-source",
+      "exit_code": 0
+    },
+    {
+      "command": "export-runtime",
+      "exit_code": 0
+    },
+    {
+      "command": "scan-package",
+      "exit_code": 0
+    }
+  ],
+  "missing_dataset_exit_code": 3,
+  "runtime_schema_inspection_exit_code": 3,
+  "http_smoke": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/readiness",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/lich-su",
+      "status": 200
+    },
+    {
+      "path": "/api/models",
+      "status": 200
+    },
+    {
+      "path": "/api/experiments",
+      "status": 200
+    }
+  ],
+  "user_pe_e2e_tested": false,
+  "model_quality_evaluated": false,
+  "fresh_python311_install_tested": false,
+  "vmware_tested": false,
+  "scope": "Chỉ kiểm chứng phần mềm; không có metric chất lượng mô hình hoặc PE mẫu.",
+  "relocation": {
+    "status": "passed",
+    "new_path_with_spaces": true,
+    "frontend_present": true,
+    "empty_history": true,
+    "new_dependency_install_tested": false,
+    "vmware_tested": false
+  }
+}

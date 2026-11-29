@@ -1,0 +1,1 @@
+Thư mục trạng thái mặc định: SQLite, experiment runs do pipeline tạo. Không đặt PE hay dữ liệu nghiên cứu gốc tại đây. PELAB_DATA_DIR có thể trỏ ra ngoài dự án. Gói phát hành chỉ mang README này; lịch sử không được seed.

@@ -1,0 +1,16 @@
+{
+  "seed": 2025,
+  "holdout_fraction": 0.2,
+  "folds": 5,
+  "trials": 30,
+  "threads": 2,
+  "early_stopping_rounds": 50,
+  "label_policy": {"name": "malice-threshold-v1", "threshold": 0.4, "ambiguous_interval": null, "conflicts": "exclude"},
+  "threshold_policy": "max_f1_oof",
+  "pearson_threshold": 0.95,
+  "retained_fractions": [0.5, 0.6, 0.7],
+  "selection_shap_samples": 256,
+  "maximum_f1_drop": 0.01,
+  "maximum_validation_fpr": 0.01,
+  "reduction_range": [0.3, 0.5]
+}

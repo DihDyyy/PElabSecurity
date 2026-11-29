@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pe-insight-lab"
+version = "1.0.0"
+description = "Phòng thực nghiệm phân tích tĩnh PE và AI giải thích được"
+requires-python = ">=3.11,<3.12"
+
+[tool.setuptools.packages.find]
+include = ["backend*", "research*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = ["ml: kiểm thử thư viện ML thật với số xác định trong RAM"]
+

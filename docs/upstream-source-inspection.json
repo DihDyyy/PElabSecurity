@@ -1,0 +1,80 @@
+{
+  "status": "source-and-non-PE-probe-verified",
+  "commit": "0ef753e81d98bf209f71b03cd331dfc190b5b54d",
+  "source_url": "https://raw.githubusercontent.com/FutureComputing4AI/EMBER2024/0ef753e81d98bf209f71b03cd331dfc190b5b54d/src/thrember/features.py",
+  "retrieval": "Official raw source read using web tool, line-indexed text reconstructed; not claimed byte-identical to installed distribution",
+  "method": "AST-selected official classes; original methods on non-PE text, parser=None; no hashing path invoked",
+  "selected_blocks": [
+    {
+      "class": "HeaderFileInfo",
+      "declared_dimension": 74,
+      "observed_probe_dimension": 74,
+      "feature_names_count": 74,
+      "start": 0,
+      "end_exclusive": 74
+    },
+    {
+      "class": "ImportsInfo",
+      "declared_dimension": 1282,
+      "observed_probe_dimension": 1282,
+      "feature_names_count": 1282,
+      "start": 74,
+      "end_exclusive": 1356
+    },
+    {
+      "class": "SectionInfo",
+      "declared_dimension": 224,
+      "observed_probe_dimension": 224,
+      "feature_names_count": 224,
+      "start": 1356,
+      "end_exclusive": 1580
+    },
+    {
+      "class": "StringExtractor",
+      "declared_dimension": 177,
+      "observed_probe_dimension": 177,
+      "feature_names_count": 177,
+      "start": 1580,
+      "end_exclusive": 1757
+    },
+    {
+      "class": "ByteHistogram",
+      "declared_dimension": 256,
+      "observed_probe_dimension": 256,
+      "feature_names_count": 256,
+      "start": 1757,
+      "end_exclusive": 2013
+    },
+    {
+      "class": "ByteEntropyHistogram",
+      "declared_dimension": 256,
+      "observed_probe_dimension": 256,
+      "feature_names_count": 256,
+      "start": 2013,
+      "end_exclusive": 2269
+    }
+  ],
+  "fusion_dimension": 2269,
+  "full_declared_dimensions": {
+    "GeneralFileInfo": 7,
+    "ByteHistogram": 256,
+    "ByteEntropyHistogram": 256,
+    "StringExtractor": 177,
+    "SectionInfo": 224,
+    "ImportsInfo": 1282,
+    "ExportsInfo": 129,
+    "HeaderFileInfo": 74,
+    "DataDirectories": 34,
+    "RichHeader": 33,
+    "AuthenticodeSignature": 8,
+    "PEFormatWarnings": 88
+  },
+  "full_declared_total": 2568,
+  "inspection_versions": {
+    "numpy": "2.4.4",
+    "pefile": "2024.8.26"
+  },
+  "runtime_lock_inspection": "NOT RUN: no thrember/scikit-learn on Python 3.11 available in execution environment",
+  "equivalence_on_user_pe": "NOT RUN: no user PE supplied",
+  "trained_model": false
+}

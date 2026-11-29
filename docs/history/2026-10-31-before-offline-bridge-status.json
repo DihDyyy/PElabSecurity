@@ -1,0 +1,866 @@
+{
+  "format_version": 2,
+  "run_id": "20261031T110244Z-c662c7",
+  "started_at": "2026-10-31T11:02:44.197563+00:00",
+  "scope": "python311_environment_ml_attempt",
+  "environment": {
+    "scope": "execution_environment",
+    "python": "3.14.0",
+    "os": "Windows-10-10.0.21996-SP0",
+    "architecture": "AMD64",
+    "venv": true,
+    "isolated_venv": false,
+    "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+  },
+  "checks": {
+    "py-list": {
+      "status": "passed",
+      "code": "DISCOVERY",
+      "reason": "Kiểm tra trong môi trường thực thi, không kiểm kê toàn bộ máy người dùng.",
+      "checked_at": "2026-10-31T11:02:44.250208+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "py",
+        "-0p"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\py-list.log"
+      ],
+      "exit_code": 0
+    },
+    "py311-version": {
+      "status": "blocked",
+      "code": "DISCOVERY",
+      "reason": "Kiểm tra trong môi trường thực thi, không kiểm kê toàn bộ máy người dùng.",
+      "checked_at": "2026-10-31T11:02:44.265061+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "py",
+        "-3.11",
+        "--version"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\py311-version.log"
+      ],
+      "exit_code": 103
+    },
+    "pymanager-availability": {
+      "status": "blocked",
+      "code": "DISCOVERY",
+      "reason": "Kiểm tra trong môi trường thực thi, không kiểm kê toàn bộ máy người dùng.",
+      "checked_at": "2026-10-31T11:02:44.270332+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "pymanager",
+        "list",
+        "--format=exe",
+        "--one",
+        "3.11"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\pymanager-availability.log"
+      ],
+      "exit_code": null
+    },
+    "uv311_offline": {
+      "status": "blocked",
+      "code": "DISCOVERY_OFFLINE",
+      "reason": "Không tự tải khi tìm interpreter.",
+      "checked_at": "2026-10-31T11:02:44.436395+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "uv",
+        "python",
+        "find",
+        "3.11",
+        "--no-python-downloads"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\uv311-offline.log"
+      ],
+      "exit_code": 2
+    },
+    "python311_download": {
+      "status": "blocked",
+      "code": "BLOCKED_ENVIRONMENT",
+      "reason": "Một lượt tải có giới hạn từ python.org; không tải mẫu PE phân tích, không retry vòng lặp.",
+      "checked_at": "2026-10-31T11:02:44.664061+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "curl.exe",
+        "--fail",
+        "--location",
+        "--connect-timeout",
+        "5",
+        "--max-time",
+        "15",
+        "--retry",
+        "0",
+        "--output",
+        "<PROJECT_ROOT>\\scratch\\python311-official-download\\python-3.11.9-amd64.exe",
+        "https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\official-runtime-download.log"
+      ],
+      "exit_code": 7
+    },
+    "install-manager-guard": {
+      "status": "passed",
+      "code": "BOOTSTRAP_GUARD",
+      "reason": "Guard trả exit 3, không dùng 3.14 hoặc tự gọi install qua py cũ.",
+      "checked_at": "2026-10-31T11:11:25.769972+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "scripts\\install-python311.cmd"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\install-manager-guard.log"
+      ],
+      "exit_code": 3
+    },
+    "setup-no-runtime-guard": {
+      "status": "passed",
+      "code": "BOOTSTRAP_GUARD",
+      "reason": "Guard trả exit 3, không dùng 3.14 hoặc tự gọi install qua py cũ.",
+      "checked_at": "2026-10-31T11:11:25.982954+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "scripts\\setup.cmd",
+        "dev",
+        "--ml-only",
+        "--venv",
+        ".venv311"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\setup-no-runtime-guard.log"
+      ],
+      "exit_code": 3
+    },
+    "setup_wrong_version": {
+      "status": "passed",
+      "code": "BOOTSTRAP_GUARD",
+      "reason": "Chọn executable rõ ràng nhưng sai 3.11 bị từ chối trước tạo venv; đường dẫn có dấu cách không làm mất đối số.",
+      "checked_at": "2026-10-31T11:11:26.295790+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "scripts\\setup.cmd",
+        "dev",
+        "--ml-only",
+        "--venv",
+        "<PROJECT_ROOT>\\scratch\\venv 311 must not be created"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\setup-explicit-wrong-version.log"
+      ],
+      "exit_code": 3
+    },
+    "python311": {
+      "status": "blocked",
+      "code": "BLOCKED_ENVIRONMENT",
+      "reason": "BLOCKED_ENVIRONMENT: cần Python 3.11 x64; không dùng interpreter khác để cài stack ML. Đặt PELAB_PYTHON tới interpreter đã cài, hoặc dùng py -3.11.",
+      "checked_at": "2026-10-31T11:11:26.577144+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import sys,struct,json,sysconfig; print(json.dumps({'version':list(sys.version_info[:3]),'bits':struct.calcsize('P')*8,'platform':sysconfig.get_platform(),'venv':sys.prefix!=sys.base_prefix,'executable':sys.executable,'prefix':sys.prefix,'base_prefix':sys.base_prefix}))"
+      ],
+      "evidence": [],
+      "observer_python": "3.14.0",
+      "observer_executable": "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe"
+    },
+    "ml_lightgbm": {
+      "status": "blocked",
+      "code": "BLOCKED_ENVIRONMENT",
+      "reason": "Không chạy bài ML bằng interpreter sai hoặc stack mới cài một phần; cần venv 3.11/pins/pip check hợp lệ.",
+      "checked_at": "2026-10-31T11:11:26.613410+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_extraction_and_shap.py::test_real_small_tree_shap_in_ram_only[lightgbm]",
+        "-q",
+        "--strict-markers",
+        "--tb=short",
+        "--junitxml=<PROJECT_ROOT>\\artifacts\\acceptance\\20261031T110244Z-c662c7\\ml-target-attempt\\ml_lightgbm.xml"
+      ],
+      "evidence": [],
+      "tests_executed": false,
+      "mismatches": {
+        "numpy": {
+          "expected": "2.2.6",
+          "actual": "2.4.4"
+        },
+        "shap": {
+          "expected": "0.48.0",
+          "actual": null
+        },
+        "scikit-learn": {
+          "expected": "1.6.1",
+          "actual": null
+        },
+        "scipy": {
+          "expected": "1.15.3",
+          "actual": null
+        },
+        "pandas": {
+          "expected": "2.2.3",
+          "actual": "3.0.6"
+        },
+        "numba": {
+          "expected": "0.61.2",
+          "actual": null
+        },
+        "llvmlite": {
+          "expected": "0.44.0",
+          "actual": null
+        },
+        "slicer": {
+          "expected": "0.0.8",
+          "actual": null
+        },
+        "cloudpickle": {
+          "expected": "3.1.1",
+          "actual": null
+        },
+        "tqdm": {
+          "expected": "4.67.1",
+          "actual": "4.67.3"
+        },
+        "matplotlib": {
+          "expected": "3.10.3",
+          "actual": "3.11.2"
+        },
+        "pytest": {
+          "expected": "8.3.5",
+          "actual": "9.0.2"
+        },
+        "lightgbm": {
+          "expected": "4.6.0",
+          "actual": null
+        }
+      },
+      "node_id": "tests/test_extraction_and_shap.py::test_real_small_tree_shap_in_ram_only[lightgbm]"
+    },
+    "ml_catboost": {
+      "status": "blocked",
+      "code": "BLOCKED_ENVIRONMENT",
+      "reason": "Không chạy bài ML bằng interpreter sai hoặc stack mới cài một phần; cần venv 3.11/pins/pip check hợp lệ.",
+      "checked_at": "2026-10-31T11:11:26.613811+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_extraction_and_shap.py::test_real_small_tree_shap_in_ram_only[catboost]",
+        "-q",
+        "--strict-markers",
+        "--tb=short",
+        "--junitxml=<PROJECT_ROOT>\\artifacts\\acceptance\\20261031T110244Z-c662c7\\ml-target-attempt\\ml_catboost.xml"
+      ],
+      "evidence": [],
+      "tests_executed": false,
+      "mismatches": {
+        "numpy": {
+          "expected": "2.2.6",
+          "actual": "2.4.4"
+        },
+        "shap": {
+          "expected": "0.48.0",
+          "actual": null
+        },
+        "scikit-learn": {
+          "expected": "1.6.1",
+          "actual": null
+        },
+        "scipy": {
+          "expected": "1.15.3",
+          "actual": null
+        },
+        "pandas": {
+          "expected": "2.2.3",
+          "actual": "3.0.6"
+        },
+        "numba": {
+          "expected": "0.61.2",
+          "actual": null
+        },
+        "llvmlite": {
+          "expected": "0.44.0",
+          "actual": null
+        },
+        "slicer": {
+          "expected": "0.0.8",
+          "actual": null
+        },
+        "cloudpickle": {
+          "expected": "3.1.1",
+          "actual": null
+        },
+        "tqdm": {
+          "expected": "4.67.1",
+          "actual": "4.67.3"
+        },
+        "matplotlib": {
+          "expected": "3.10.3",
+          "actual": "3.11.2"
+        },
+        "pytest": {
+          "expected": "8.3.5",
+          "actual": "9.0.2"
+        },
+        "catboost": {
+          "expected": "1.2.8",
+          "actual": null
+        }
+      },
+      "node_id": "tests/test_extraction_and_shap.py::test_real_small_tree_shap_in_ram_only[catboost]"
+    },
+    "backend_full": {
+      "status": "blocked",
+      "code": "ML_PREREQUISITE",
+      "reason": "Chưa chạy lượt backend đầy đủ vì cả hai backend ML chưa đạt hoặc runtime không có tests.",
+      "checked_at": "2026-10-31T11:11:26.614170+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "ml_dependency_consistency": {
+      "status": "blocked",
+      "code": "BLOCKED_ENVIRONMENT",
+      "reason": "Chưa có venv 3.11 để kiểm tra dependencies.",
+      "checked_at": "2026-10-31T11:11:26.612882+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "python311_clean_install": {
+      "status": "blocked",
+      "code": "BLOCKED_ENVIRONMENT",
+      "reason": "Runtime không có và tải python.org bị chặn curl 7 / Node EACCES. Chưa tạo .venv311, chưa cài dependencies bằng Python 3.11.",
+      "checked_at": "2026-10-31T11:11:26.652874+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\official-runtime-download.log",
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\ml-target-attempt\\status.json"
+      ]
+    },
+    "protected_sources": {
+      "status": "passed",
+      "code": "UNCHANGED_SCHEMA_UI_LOCKS",
+      "reason": "Đối chiếu source release trước: UI/mydealz, adapter/schema spec/builder và mọi locks giữ nguyên.",
+      "checked_at": "2026-10-31T11:15:17.770149+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": [],
+      "changes": []
+    },
+    "compileall": {
+      "status": "passed",
+      "code": "PYTHON_SYNTAX",
+      "reason": "Compile thay đổi script/test bằng observer 3.14; không thay kiểm chứng target 3.11.",
+      "checked_at": "2026-10-31T11:15:17.955128+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "scripts",
+        "tests"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\compileall.log"
+      ]
+    },
+    "regression_backend_tests": {
+      "status": "passed",
+      "code": "SOFTWARE_REGRESSION_NOT_ML",
+      "reason": "Backend độc lập trên observer 3.14; hai bài native không được chạy/deselected, không tính là đạt ML.",
+      "checked_at": "2026-10-31T11:21:30.697916+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-m",
+        "not ml",
+        "-q",
+        "--tb=short",
+        "--basetemp=<PROJECT_ROOT>\\artifacts\\acceptance\\20261031T110244Z-c662c7\\pytest-after-fix",
+        "--junitxml=<PROJECT_ROOT>\\artifacts\\acceptance\\20261031T110244Z-c662c7\\backend-regression-after-fix.xml"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\backend-regression-after-fix.log",
+        "<PROJECT_ROOT>\\artifacts\\acceptance\\20261031T110244Z-c662c7\\backend-regression-after-fix.xml"
+      ],
+      "counts": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "regression_frontend_tests": {
+      "status": "passed",
+      "code": "SOFTWARE_CHECK",
+      "reason": "Kết quả của lệnh thực tế; không phải chất lượng mô hình PE.",
+      "checked_at": "2026-10-31T11:15:29.379858+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "test",
+        "--",
+        "--reporter=json",
+        "--outputFile=<PROJECT_ROOT>\\artifacts\\acceptance\\20261031T110244Z-c662c7\\software-regression\\frontend-tests.json"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\software-regression\\frontend_tests.log"
+      ],
+      "exit_code": 0,
+      "counts": null
+    },
+    "regression_frontend_build": {
+      "status": "passed",
+      "code": "SOFTWARE_CHECK",
+      "reason": "Kết quả của lệnh thực tế; không phải chất lượng mô hình PE.",
+      "checked_at": "2026-10-31T11:15:37.648904+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\software-regression\\frontend_build.log"
+      ],
+      "exit_code": 0,
+      "counts": null
+    },
+    "regression_api_spa_smoke": {
+      "status": "passed",
+      "code": "SOFTWARE_CHECK",
+      "reason": "Kết quả của lệnh thực tế; không phải chất lượng mô hình PE.",
+      "checked_at": "2026-10-31T11:15:44.231769+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+        "-m",
+        "scripts.http_smoke",
+        "--output",
+        "<PROJECT_ROOT>\\artifacts\\acceptance\\20261031T110244Z-c662c7\\software-regression\\http-smoke.json",
+        "--proxy"
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\software-regression\\api_spa_smoke.log"
+      ],
+      "exit_code": 0,
+      "counts": null
+    },
+    "changed_cli_help": {
+      "status": "passed",
+      "code": "CLI_HELP",
+      "reason": "Các entry point mới/sửa có --help thực.",
+      "checked_at": "2026-10-31T11:21:31.182988+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": [
+        [
+          "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+          "-m",
+          "scripts.setup",
+          "--help"
+        ],
+        [
+          "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+          "-m",
+          "scripts.preflight",
+          "--help"
+        ],
+        [
+          "<PROJECT_ROOT>\\scratch\\venv-check\\Scripts\\python.exe",
+          "-m",
+          "scripts.verify_ml",
+          "--help"
+        ]
+      ],
+      "evidence": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\help-setup.log",
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\help-preflight.log",
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\help-verify_ml.log"
+      ]
+    },
+    "pe_roundtrip": {
+      "status": "not_run",
+      "code": "PE_INPUT_REQUIRED",
+      "reason": "Chưa có PE riêng để kiểm chứng; không dùng PE mẫu hoặc tạo lại mẫu.",
+      "checked_at": "2026-10-31T11:26:05.268030+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "training": {
+      "status": "not_run",
+      "code": "DATA_REQUIRED",
+      "reason": "Chưa huấn luyện DikeDataset; model RAM unit không phải model nghiên cứu.",
+      "checked_at": "2026-10-31T11:26:05.303775+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "independent_evaluation": {
+      "status": "not_run",
+      "code": "DATA_REQUIRED",
+      "reason": "Chưa đánh giá EMBER2024 độc lập.",
+      "checked_at": "2026-10-31T11:26:05.304411+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "vmware": {
+      "status": "not_run",
+      "code": "VMWARE_NOT_RUN",
+      "reason": "Chưa chạy VMware; relocation chỉ kiểm tra đường dẫn/dependencies hiện có.",
+      "checked_at": "2026-10-31T11:26:05.304894+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "package_source": {
+      "status": "not_run",
+      "code": "POST_EXPORT_AUDIT_REQUIRED",
+      "reason": "Kết quả ZIP cuối được thêm sau export vào release/delivery-status.json theo đúng SHA.",
+      "checked_at": "2026-10-31T11:26:05.305356+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "package_runtime": {
+      "status": "not_run",
+      "code": "POST_EXPORT_AUDIT_REQUIRED",
+      "reason": "Kết quả ZIP cuối được thêm sau export vào release/delivery-status.json theo đúng SHA.",
+      "checked_at": "2026-10-31T11:26:05.305816+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    },
+    "runtime_relocation": {
+      "status": "not_run",
+      "code": "PACKAGE_REQUIRED",
+      "reason": "Chưa kiểm tra ZIP mới tại thời điểm snapshot trước export.",
+      "checked_at": "2026-10-31T11:26:05.306291+00:00",
+      "environment": {
+        "scope": "execution_environment",
+        "python": "3.14.0",
+        "os": "Windows-10-10.0.21996-SP0",
+        "architecture": "AMD64",
+        "venv": true,
+        "isolated_venv": false,
+        "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+      },
+      "command": null,
+      "evidence": []
+    }
+  },
+  "original_scope": "python311_environment_and_ml_attempt",
+  "observed_distribution_versions": {
+    "numpy": "2.4.4",
+    "pefile": "2024.8.26",
+    "shap": null,
+    "scikit-learn": null,
+    "scipy": null,
+    "pandas": "3.0.6",
+    "numba": null,
+    "llvmlite": null,
+    "slicer": null,
+    "cloudpickle": null,
+    "packaging": "25.0",
+    "tqdm": "4.67.3",
+    "matplotlib": "3.11.2",
+    "pytest": "9.0.2",
+    "lightgbm": null,
+    "catboost": null
+  },
+  "expected_ml_versions": {
+    "numpy": "2.2.6",
+    "pefile": "2024.8.26",
+    "shap": "0.48.0",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3",
+    "numba": "0.61.2",
+    "llvmlite": "0.44.0",
+    "slicer": "0.0.8",
+    "cloudpickle": "3.1.1",
+    "packaging": "25.0",
+    "tqdm": "4.67.1",
+    "matplotlib": "3.10.3",
+    "pytest": "8.3.5",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.8"
+  },
+  "software_regression": {
+    "environment": {
+      "scope": "execution_environment",
+      "python": "3.14.0",
+      "os": "Windows-10-10.0.21996-SP0",
+      "architecture": "AMD64",
+      "venv": true,
+      "isolated_venv": false,
+      "note": "Chỉ môi trường của tiến trình kiểm tra; không kiểm kê toàn bộ máy của người dùng."
+    },
+    "source_status": "artifacts\\acceptance\\20261031T110244Z-c662c7\\software-regression\\status.json",
+    "frontend_counts": {
+      "numPassedTests": 8,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "exit_code": 2,
+    "scope": "initial_run_before_bootstrap_exit_fix; frontend/build/HTTP passed, backend superseded by regression_backend_tests"
+  },
+  "resolved_regression_failures": [
+    {
+      "reason": "CMD nested UTF-8 block trả sai mã thoát cho explicit path không tồn tại; chuyển sang nhãn goto, giữ assertion và CRLF.",
+      "evidence_before_fix": [
+        "backend-before-bootstrap-return-fix.log",
+        "backend-before-bootstrap-return-fix.xml"
+      ],
+      "evidence_after_fix": [
+        "artifacts\\acceptance\\20261031T110244Z-c662c7\\backend-regression-after-fix.log"
+      ]
+    }
+  ],
+  "snapshot_scope": "pre_export_software_and_environment_snapshot",
+  "target_python311_available": false,
+  "target_venv311_created": false,
+  "target_dependencies_installed": false,
+  "delivery_status_location": "release/delivery-status.json"
+}

@@ -1,0 +1,1 @@
+Thư mục tin cậy do người vận hành quản lý. Mỗi model nằm trong thư mục con với manifest.json, schema.json, training_data.json và model.txt hoặc model.cbm do pipeline thật tạo. Mặc định không có model. Không nhận pickle/joblib hoặc model từ browser/URL.

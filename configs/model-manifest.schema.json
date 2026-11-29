@@ -1,0 +1,201 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "const": 1,
+      "title": "Format Version",
+      "type": "integer"
+    },
+    "model_id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,119}$",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "algorithm": {
+      "enum": [
+        "lightgbm",
+        "catboost"
+      ],
+      "title": "Algorithm",
+      "type": "string"
+    },
+    "algorithm_version": {
+      "title": "Algorithm Version",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "label_mapping": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Label Mapping",
+      "type": "object"
+    },
+    "class_order": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Class Order",
+      "type": "array"
+    },
+    "malware_class": {
+      "const": 1,
+      "title": "Malware Class",
+      "type": "integer"
+    },
+    "schema_id": {
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "schema_hash": {
+      "title": "Schema Hash",
+      "type": "string"
+    },
+    "input_features": {
+      "exclusiveMinimum": 0,
+      "maximum": 10000,
+      "title": "Input Features",
+      "type": "integer"
+    },
+    "selected_indices": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Selected Indices"
+    },
+    "effective_schema_hash": {
+      "title": "Effective Schema Hash",
+      "type": "string"
+    },
+    "native_file": {
+      "enum": [
+        "model.txt",
+        "model.cbm"
+      ],
+      "title": "Native File",
+      "type": "string"
+    },
+    "native_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Native Sha256",
+      "type": "string"
+    },
+    "hyperparameters": {
+      "additionalProperties": true,
+      "title": "Hyperparameters",
+      "type": "object"
+    },
+    "threshold": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Threshold",
+      "type": "number"
+    },
+    "threshold_source": {
+      "const": "DikeDataset OOF validation",
+      "title": "Threshold Source",
+      "type": "string"
+    },
+    "calibrated": {
+      "const": false,
+      "title": "Calibrated",
+      "type": "boolean"
+    },
+    "model_output": {
+      "const": "raw",
+      "title": "Model Output",
+      "type": "string"
+    },
+    "explanation_unit": {
+      "const": "log-odds",
+      "title": "Explanation Unit",
+      "type": "string"
+    },
+    "training_data_manifest_hash": {
+      "title": "Training Data Manifest Hash",
+      "type": "string"
+    },
+    "split_manifest_hash": {
+      "title": "Split Manifest Hash",
+      "type": "string"
+    },
+    "label_policy": {
+      "additionalProperties": true,
+      "title": "Label Policy",
+      "type": "object"
+    },
+    "validation": {
+      "additionalProperties": true,
+      "title": "Validation",
+      "type": "object"
+    },
+    "source_run_id": {
+      "title": "Source Run Id",
+      "type": "string"
+    },
+    "variant": {
+      "title": "Variant",
+      "type": "string"
+    },
+    "selection": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selection"
+    }
+  },
+  "required": [
+    "format_version",
+    "model_id",
+    "algorithm",
+    "algorithm_version",
+    "created_at",
+    "seed",
+    "label_mapping",
+    "class_order",
+    "malware_class",
+    "schema_id",
+    "schema_hash",
+    "input_features",
+    "selected_indices",
+    "effective_schema_hash",
+    "native_file",
+    "native_sha256",
+    "hyperparameters",
+    "threshold",
+    "threshold_source",
+    "calibrated",
+    "model_output",
+    "explanation_unit",
+    "training_data_manifest_hash",
+    "split_manifest_hash",
+    "label_policy",
+    "validation",
+    "source_run_id",
+    "variant"
+  ],
+  "title": "ModelManifest",
+  "type": "object"
+}

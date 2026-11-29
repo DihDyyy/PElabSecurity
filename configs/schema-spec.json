@@ -1,0 +1,17 @@
+{
+  "schema_id": "pe_fusion5_v1",
+  "source": "https://github.com/FutureComputing4AI/EMBER2024",
+  "commit": "0ef753e81d98bf209f71b03cd331dfc190b5b54d",
+  "groups": [
+    {"id": "header", "label": "PE Header", "blocks": ["HeaderFileInfo"]},
+    {"id": "imports", "label": "Imports", "blocks": ["ImportsInfo"]},
+    {"id": "sections", "label": "Sections", "blocks": ["SectionInfo"]},
+    {"id": "strings", "label": "Strings", "blocks": ["StringExtractor"]},
+    {"id": "byte_entropy", "label": "Byte / Entropy", "blocks": ["ByteHistogram", "ByteEntropyHistogram"]}
+  ],
+  "fusion": "concatenation",
+  "dtype": "float32",
+  "missing": "official block defaults only; reject fatal PE/failed extraction",
+  "general_file_entropy": "metadata_only",
+  "equivalence_status": "chưa kiểm chứng trên PE do người vận hành cung cấp"
+}

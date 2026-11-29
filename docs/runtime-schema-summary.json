@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "run_id": "20261031T155500Z-4b2325",
+  "scope": "installed runtime classes on non-PE shape probe; no real PE roundtrip",
+  "python": "3.11.9",
+  "schema_id": "pe_fusion5_v1",
+  "schema_hash": "2866c02970e192c31ca03d8e45a537fb1bd116f1d48ab96648a4d2427b4349b8",
+  "dtype": "float32",
+  "dimension": 2269,
+  "feature_names_count": 2269,
+  "feature_names_and_hash_parameters_file": "configs/pe_fusion5_v1.json",
+  "commit": "0ef753e81d98bf209f71b03cd331dfc190b5b54d",
+  "source_file_sha256": "58a085e9ad307aa2c52e165985ff80db8fd5b763891c0cba2d1758a4825f7273",
+  "versions": {
+    "thrember": "0.1.0",
+    "pefile": "2024.8.26",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "signify": "0.9.2"
+  },
+  "blocks": [
+    {
+      "class": "HeaderFileInfo",
+      "raw_key": "header",
+      "dimension": 74,
+      "start": 0,
+      "end_exclusive": 74
+    },
+    {
+      "class": "ImportsInfo",
+      "raw_key": "imports",
+      "dimension": 1282,
+      "start": 74,
+      "end_exclusive": 1356
+    },
+    {
+      "class": "SectionInfo",
+      "raw_key": "section",
+      "dimension": 224,
+      "start": 1356,
+      "end_exclusive": 1580
+    },
+    {
+      "class": "StringExtractor",
+      "raw_key": "strings",
+      "dimension": 177,
+      "start": 1580,
+      "end_exclusive": 1757
+    },
+    {
+      "class": "ByteHistogram",
+      "raw_key": "histogram",
+      "dimension": 256,
+      "start": 1757,
+      "end_exclusive": 2013
+    },
+    {
+      "class": "ByteEntropyHistogram",
+      "raw_key": "byteentropy",
+      "dimension": 256,
+      "start": 2013,
+      "end_exclusive": 2269
+    }
+  ],
+  "groups": [
+    {
+      "id": "header",
+      "label": "PE Header",
+      "start": 0,
+      "end_exclusive": 74,
+      "dimension": 74
+    },
+    {
+      "id": "imports",
+      "label": "Imports",
+      "start": 74,
+      "end_exclusive": 1356,
+      "dimension": 1282
+    },
+    {
+      "id": "sections",
+      "label": "Sections",
+      "start": 1356,
+      "end_exclusive": 1580,
+      "dimension": 224
+    },
+    {
+      "id": "strings",
+      "label": "Strings",
+      "start": 1580,
+      "end_exclusive": 1757,
+      "dimension": 177
+    },
+    {
+      "id": "byte_entropy",
+      "label": "Byte / Entropy",
+      "start": 1757,
+      "end_exclusive": 2269,
+      "dimension": 512
+    }
+  ],
+  "byteentropy_parameters": {
+    "window": 2048,
+    "step": 1024
+  },
+  "full_layout_declared_dimension": 2568,
+  "full_layout_hash": "52ce9ef672c55eaa61c6482c046353b241085b21463c51ee2f45a0a898f46c57",
+  "pe_roundtrip": {
+    "status": "not_run",
+    "code": "PE_INPUT_REQUIRED"
+  }
+}

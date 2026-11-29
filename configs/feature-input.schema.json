@@ -1,0 +1,140 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "prepared_by": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Prepared By",
+          "type": "string"
+        },
+        "prepared_at": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Prepared At",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "host-known-benign",
+            "vm-isolated",
+            "feature-only"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "prepared_by",
+        "prepared_at",
+        "environment"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "schema_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "schema_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Schema Hash",
+      "type": "string"
+    },
+    "feature_names": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Feature Names"
+    },
+    "order": {
+      "anyOf": [
+        {
+          "const": "schema",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Order"
+    },
+    "vector": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "title": "Vector",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "model_id": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "schema_id",
+    "schema_hash",
+    "vector",
+    "provenance",
+    "model_id"
+  ],
+  "title": "FeatureRequest",
+  "type": "object",
+  "description": "Hợp đồng vector đầy đủ của schema gốc, không chứa PE hoặc nhãn đầu ra giả.",
+  "anyOf": [
+    {
+      "required": [
+        "feature_names"
+      ]
+    },
+    {
+      "required": [
+        "order"
+      ]
+    }
+  ]
+}
