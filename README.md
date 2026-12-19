@@ -233,25 +233,3 @@ Toàn bộ pipeline nghiên cứu (audit dữ liệu, trích xuất `.npz`, chia
 Ngoài ra, bạn có thể tham khảo kịch bản tự động hóa trong `run_training.ps1` và tài liệu chi tiết tại [docs/research.md](docs/research.md).
 
 ---
-
-## Lưu ý an toàn khi kiểm thử mã độc
-
-- **Trên máy thật (Host):** Chỉ sử dụng các tệp PE **đã biết chắc chắn lành tính** hoặc tệp JSON đặc trưng để kiểm thử phần mềm.
-- **Khi phân tích mẫu nghi ngờ / mã độc thực tế:** Bắt buộc chạy toàn bộ ứng dụng (backend, frontend, trình duyệt và bộ mẫu) bên trong **máy ảo cô lập mạng** (ví dụ VMware Workstation đã tạo snapshot sạch trước đó, đặt `PELAB_ENVIRONMENT=vm-isolated`). Xem thêm hướng dẫn tại [docs/vmware.md](docs/vmware.md) và [docs/threat-model.md](docs/threat-model.md).
-
----
-
-## Tài liệu kỹ thuật chi tiết
-
-| Tài liệu | Nội dung |
-|---|---|
-| [docs/api.md](docs/api.md) | Mô tả chi tiết các endpoint REST API và mã lỗi |
-| [docs/schema.md](docs/schema.md) | Chi tiết schema đặc trưng `pe_fusion5_v1` (2.269 chiều) |
-| [docs/research.md](docs/research.md) | Phương pháp nghiên cứu, huấn luyện, Optuna, SHAP và ablation |
-| [docs/reproducibility.md](docs/reproducibility.md) | Hướng dẫn tái lập kết quả thực nghiệm |
-| [docs/threat-model.md](docs/threat-model.md) | Mô hình đe dọa và nguyên tắc cô lập an toàn |
-| [docs/vmware.md](docs/vmware.md) | Quy trình thiết lập và vận hành an toàn trong VMware |
-| [docs/windows-python.md](docs/windows-python.md) | Cài đặt Python 3.11 x64 trên Windows |
-| [docs/ml-environment.md](docs/ml-environment.md) | Môi trường ML và cài đặt offline qua wheelhouse |
-| [docs/references.md](docs/references.md) | Tài liệu tham khảo học thuật và nguồn công cụ |
-| [docs/third-party.md](docs/third-party.md) | Danh sách thư viện bên thứ ba và giấy phép |
