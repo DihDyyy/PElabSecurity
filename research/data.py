@@ -79,10 +79,33 @@ def audit_dike(root, label_paths, output, config, environment, timeout=30, max_b
         raise ValueError("Nhãn cho thấy có mã độc. Không đọc tập PE này trên host; kiểm toán trong VM.")
     files = sorted(p for p in root.rglob("*") if p.is_file() and not p.is_symlink())
     rows, counts, hashes = [], Counter(), defaultdict(list)
+    # AUTO_PATCH_DIKE_READ_ERRORS_V1
     for path in files:
         counts["input_files"] += 1
-        sha = file_hash(path)
-        item = {"path": str(path), "sha256": sha, "size": path.stat().st_size}
+        item = {"path": str(path), "sha256": None, "size": None}
+
+        # Record files that Windows security prevents us from reading.
+        # Never attempt to bypass Defender or restore blocked samples.
+        try:
+            item["size"] = path.stat().st_size
+            sha = file_hash(path)
+            item["sha256"] = sha
+        except OSError as exc:
+            item.update(
+                status="read_error",
+                error={
+                    "type": type(exc).__name__,
+                    "errno": exc.errno,
+                    "message": str(exc)
+                },
+                label_status="unverifiable_label",
+                label_sources=[],
+                accepted=False
+            )
+            counts["read_error"] += 1
+            counts["unverifiable_label"] += 1
+            rows.append(item)
+            continue
         try:
             item.update(run_isolated(validation_worker, (str(path), max_bytes), timeout))
             if item.get("observed_sha256", sha) != sha:

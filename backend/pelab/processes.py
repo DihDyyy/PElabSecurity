@@ -11,6 +11,8 @@ def _entry(connection, target, args):
     except LabError as exc:
         connection.send({"type": "error", "error": exc.as_dict(), "http_status": exc.status})
     except Exception:
+        import traceback
+        traceback.print_exc()
         connection.send({"type": "error", "error": {"code": "ANALYSIS_FAILED", "message": "Xử lý thất bại trong worker; kiểm tra dependency và cấu hình local."}, "http_status": 500})
     finally:
         connection.close()

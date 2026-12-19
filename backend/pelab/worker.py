@@ -21,7 +21,14 @@ def analysis_worker(connection, path, kind, model_id, settings):
         if build_schema()["schema_hash"] != schema["schema_hash"]:
             raise LabError("SCHEMA_MISMATCH", "Implementation extractor khác schema đã chốt.", 409)
         t = time.perf_counter()
-        bytez = Path(path).read_bytes()
+        try:
+            bytez = Path(path).read_bytes()
+        except OSError as exc:
+            raise LabError(
+                "UPLOAD_UNAVAILABLE",
+                "Backend khong doc duoc file upload. File co the da bi he thong bao mat cach ly, xoa hoac chan truy cap. Khong the tiep tuc phan tich mau nay.",
+                409,
+            ) from exc
         if len(bytez) > settings.max_upload_bytes:
             raise LabError("FILE_TOO_LARGE", "Tệp vượt giới hạn kích thước.", 413)
         pe = validate_pe(bytez)

@@ -54,7 +54,9 @@ class Settings:
 
     @property
     def temp_dir(self):
-        return Path(tempfile.gettempdir()) / ("pe-insight-lab-" + digest(str(self.data_dir))[:16])
+        path = Path(os.getenv("UPLOAD_TMP_DIR") or r"E:\PEInsightData\tmp")
+        path.mkdir(parents=True, exist_ok=True)
+        return path
 
     @property
     def frontend_dir(self):

@@ -40,7 +40,7 @@ def evaluate_model(directory, X, y, hashes, types, meta, schema, split, data_dir
     run.update(status="completed", source_run_id=manifest.source_run_id, model_version=manifest.created_at,
                schema_hash=schema["schema_hash"], effective_schema_hash=manifest.effective_schema_hash,
                split_manifest_hash=manifest.split_manifest_hash, dataset_manifest=meta,
-               evaluation_hashes_sha256=digest(hashes[rows].tolist()), class_order=manifest.class_order,
+               evaluation_hashes_sha256=digest(hashes[rows].tolist()),
                type_counts={t: int(np.sum(types[rows] == t)) for t in np.unique(types[rows])}, **measured)
     write_json(outdir / "result.json", run)
     np.savez_compressed(outdir / "predictions.npz", hashes=hashes[rows], labels=y[rows], scores=scores)
