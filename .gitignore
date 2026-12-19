@@ -45,3 +45,4 @@ release/
 *.ole
 *.docm
 *.xlsm
+package-manifest.json

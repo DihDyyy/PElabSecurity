@@ -1,250 +1,257 @@
 # PE Insight Lab
 
-**Nghiên cứu và phát triển mô hình phát hiện mã độc PE dựa trên hợp nhất đặc trưng tĩnh kết hợp AI giải thích được.**
+**Hệ thống phát hiện mã độc tệp PE bằng phân tích tĩnh, kết hợp hợp nhất đặc trưng và AI giải thích được (Explainable AI).**
 
-Ứng dụng local có React/TypeScript, FastAPI, SQLite, adapter thrember, LightGBM/CatBoost, pipeline Optuna, TreeSHAP, ablation huấn luyện lại và lựa chọn đặc trưng. Giao diện, kiến thức và thông báo nghiệp vụ bằng tiếng Việt. Chưa có dữ liệu/model thì ứng dụng mở ở trạng thái trống; không có điểm, lịch sử hoặc metric tạo sẵn.
+PE Insight Lab là ứng dụng web chạy cục bộ (local) giúp phân tích tệp thực thi Windows PE (`.exe`, `.dll`, ...) mà **không cần thực thi tệp**. Hệ thống trích xuất **2.269 đặc trưng tĩnh** từ cấu trúc PE, dự đoán xác suất mã độc bằng hai mô hình học máy **LightGBM** và **CatBoost**, đồng thời giải thích trực quan nguyên nhân dự đoán bằng **TreeSHAP**.
 
-**Không có tệp mẫu PE trong sản phẩm**, kể cả lành tính. Không tải dataset, mẫu hệ thống, pretrained model hoặc tự tạo PE cho demo/test. Chỉ phân tích tĩnh, không thực thi hoặc nạp DLL từ mẫu. Dữ liệu và tệp nghiên cứu do người vận hành chuẩn bị **ngoài thư mục phát hành**.
+> **An toàn trước tiên:** Hệ thống chỉ thực hiện **phân tích tĩnh** (đọc byte/header), tuyệt đối không chạy file hay nạp DLL từ mẫu đầu vào. Repository này **không chứa bất kỳ mẫu mã độc hay tệp PE nào**.
 
-Trạng thái kiểm chứng thực tế nằm trong [docs/validation.md](docs/validation.md). Python **3.11.9 x64** trong `.venv311` đã chạy được với đúng locks: hai bài LightGBM/CatBoost–TreeSHAP, lưu/nạp native trong thư mục tạm, backend/frontend, build và API/SQLite/SPA/proxy đều đã kiểm thử. Schema runtime **2269 chiều**, hash `2866c02970e192c31ca03d8e45a537fb1bd116f1d48ab96648a4d2427b4349b8`. Các báo cáo blocked Python/ML trước đây là lịch sử đã được thay thế; vẫn chưa có PE riêng, model/dataset nghiên cứu hoặc lượt VMware. Không diễn giải kiểm thử phần mềm thành chất lượng phát hiện mã độc.
+---
 
-**Bước tiếp theo khi chưa có dữ liệu/model/VM:** theo [lộ trình bắt đầu nghiên cứu](docs/bat-dau-nghien-cuu.md), kiểm tra VMware, cài môi trường sạch và snapshot trước, sau đó người vận hành nhận dữ liệu từ nguồn chính thức trong VM. Không cần cài lại host đã nghiệm thu. Hướng dẫn nhập đường dẫn thực qua PowerShell, không giả định ổ đĩa/tài khoản hoặc tự tải mẫu.
+## Mục lục
 
-## Kiến trúc
+- [Tính năng chính](#tính-năng-chính)
+- [Cách hệ thống hoạt động](#cách-hệ-thống-hoạt-động)
+- [5 nhóm đặc trưng tĩnh (`pe_fusion5_v1`)](#5-nhóm-đặc-trưng-tĩnh-pe_fusion5_v1)
+- [Mô hình huấn luyện sẵn đi kèm](#mô-hình-huấn-luyện-sẵn-đi-kèm)
+- [Cấu trúc dự án](#cấu-trúc-dự-án)
+- [Cài đặt & Chạy nhanh](#cài-đặt--chạy-nhanh)
+- [Cấu hình môi trường](#cấu-hình-môi-trường)
+- [API chính & Kiểm thử](#api-chính--kiểm-thử)
+- [Huấn luyện lại & Nghiên cứu](#huấn-luyện-lại--nghiên-cứu)
+- [Lưu ý an toàn khi kiểm thử mã độc](#lưu-ý-an-toàn-khi-kiểm-thử-mã-độc)
+- [Tài liệu kỹ thuật chi tiết](#tài-liệu-kỹ-thuật-chi-tiết)
+
+---
+
+## Tính năng chính
+
+- **Phân tích tĩnh an toàn:** Nhận tệp PE (`.exe`, `.dll`, ...) hoặc tệp JSON chứa vector đặc trưng; xác thực cấu trúc `MZ`/PE trước khi trích xuất.
+- **Hai mô hình ML huấn luyện sẵn:** Tích hợp sẵn **CatBoost** và **LightGBM** trong thư mục `models/` — tải lên là chạy được ngay, không cần huấn luyện lại từ đầu.
+- **AI giải thích được (TreeSHAP):** Hiển thị rõ những đặc trưng và nhóm đặc trưng nào đẩy kết quả về phía **Mã độc** hay **Lành tính** (theo đơn vị *log-odds*), giúp người phân tích hiểu được lý do thay vì "hộp đen".
+- **Giao diện web tiếng Việt trực quan:** Xây dựng bằng React + TypeScript + Vite với đầy đủ các màn hình:
+  - *Tổng quan (Overview)* — Trạng thái hệ thống, số liệu phân tích và danh sách mô hình.
+  - *Phân tích (Analyze)* — Tải tệp PE hoặc JSON đặc trưng để kiểm tra ngay.
+  - *Chi tiết phân tích (Analysis Detail)* — Xem điểm dự đoán, nhãn phân loại, biểu đồ đóng góp TreeSHAP và xuất báo cáo.
+  - *Lịch sử (History)* — Tra cứu, lọc, phân trang và quản lý các lượt phân tích lưu trong SQLite.
+  - *Thử nghiệm & Đánh giá (Experiments / Evaluation)* — Theo dõi kết quả huấn luyện, ROC/F1/FPR và ablation.
+  - *Kiến thức (Knowledge)* — Giải thích cấu trúc tệp PE, entropy và phương pháp phát hiện mã độc tĩnh.
+- **Cô lập tiến trình & bảo vệ tài nguyên:** Backend FastAPI chỉ lắng nghe trên `127.0.0.1`; mỗi lượt phân tích chạy trong worker process riêng biệt có giới hạn dung lượng, thời gian chạy (timeout) và tự động dọn tệp tạm. SQLite không bao giờ lưu nội dung nhị phân của tệp PE.
+
+---
+
+## Cách hệ thống hoạt động
 
 ```text
-frontend/          React, TypeScript, Vite, Tailwind, React Router, TanStack Query, Recharts
-backend/pelab/     API, contracts, schema, extraction, model registry, prediction,
-                   explanation, process workers, jobs, SQLite, reports
-research/          audit, chuẩn hóa dữ liệu, split, training, evaluation, CLI
-configs/           schema spec, JSON Schemas, cấu hình nghiên cứu
-scripts/           cài/chạy/build/đóng gói/kiểm tra tính di chuyển
-tests/             ranh giới API, dữ liệu, worker, SHAP, metrics, leakage, report
-docs/              phương pháp, VMware, demo, tái lập, ma trận yêu cầu
-data/, models/     chỉ README ở gói phát hành; kết quả/model có sau khi người dùng chạy
+┌───────────────────┐     ┌────────────────────────────────┐     ┌─────────────────────────┐     ┌──────────────────────────────┐
+│  Tệp PE (.exe/dll)│ ──▶ │  Xác thực PE & Trích xuất tĩnh │ ──▶ │  Dự đoán ML (Native)    │ ──▶ │  Giải thích TreeSHAP         │
+│  hoặc JSON vector │     │  2.269 đặc trưng (5 nhóm)      │     │  LightGBM / CatBoost    │     │  Biểu đồ đóng góp + Báo cáo  │
+└───────────────────┘     └────────────────────────────────┘     └─────────────────────────┘     └──────────────────────────────┘
 ```
 
-React gọi `/api`; Vite proxy đến `127.0.0.1:8000`. Demo phục vụ frontend build cùng FastAPI, không cần Node chạy. `/api/*` không rơi vào SPA fallback. OpenAPI JSON: `/api/openapi.json`; không dùng Swagger UI/CDN từ xa.
+1. **Tiếp nhận & kiểm tra:** Frontend gửi tệp đến Backend (`/api/analyses`). Worker kiểm tra giới hạn kích thước và chữ ký cấu trúc PE hợp lệ.
+2. **Trích xuất đặc trưng:** Bộ trích xuất dựa trên `pefile` + `thrember` (EMBER2024) tạo ra vector **2.269 chiều** theo đúng schema `configs/pe_fusion5_v1.json`.
+3. **Suy luận mô hình:** Backend nạp mô hình native (`model.cbm` cho CatBoost hoặc `model.txt` cho LightGBM), đối chiếu hash toàn vẹn của `manifest.json`, `schema.json` và `training_data.json`, sau đó tính điểm dự đoán và so với ngưỡng phân loại.
+4. **Giải thích & lưu trữ:** Tính giá trị **TreeSHAP** cục bộ theo từng đặc trưng và tổng hợp theo 5 nhóm, trả kết quả về giao diện và chỉ lưu metadata/kết quả vào SQLite.
 
-Một backend điều phối; số worker phân tích cấu hình riêng. Mỗi tác vụ có process Windows `spawn`, timeout thực sự terminate/join và cleanup tệp tạm. SQLite chỉ lưu metadata/kết quả/provenance; mặc định không lưu vector và không bao giờ lưu binary PE. Worker process không thay thế VM.
+---
 
-## A. Cài và kiểm tra trên máy thật trước
+## 5 nhóm đặc trưng tĩnh (`pe_fusion5_v1`)
 
-### 1. Công cụ và thiết kế
+Hệ thống hợp nhất (concatenation) **2.269 đặc trưng tĩnh** chia thành 5 nhóm chính (xem chi tiết tại [docs/schema.md](docs/schema.md)):
 
-Cần Windows 11 x64, Python **3.11 x64**, Node.js **>=22.12** và npm để phát triển/build. Không cần GPU hoặc quyền Administrator. Có thể cài Python riêng bằng công cụ quản lý Python vào tài khoản người dùng. Nếu launcher `py -3.11` chưa tìm được Python, đặt `PELAB_PYTHON` đến interpreter 3.11 đã cài trước khi chạy setup. Không dùng Python 3.14 cho bộ khóa ML đã chọn.
+| Nhóm đặc trưng | Mã nhóm | Ý nghĩa dễ hiểu |
+|---|---|---|
+| **PE Header** | `header` | Thông tin tiêu đề tệp: kiến trúc CPU, thời điểm biên dịch, cờ đặc tính, hệ điều hành mục tiêu. |
+| **Imports** | `imports` | Danh sách thư viện DLL và hàm API Windows mà chương trình gọi tới (ví dụ: thao tác tiến trình, mạng, registry). |
+| **Sections** | `sections` | Cấu trúc các phân vùng mã/dữ liệu (`.text`, `.rdata`, `.rsrc`, ...), kích thước ảo/thực và quyền đọc/ghi/thực thi. |
+| **Strings** | `strings` | Thống kê chuỗi ký tự in được bên trong tệp (độ dài, mật độ, URL, đường dẫn, dấu hiệu bị làm rối/nén). |
+| **Byte / Entropy** | `byte_entropy` | Phân bố tần suất byte (0–255) và độ hỗn loạn (entropy) giúp nhận diện tệp bị đóng gói (packer) hoặc mã hóa. |
 
-### 2. Cài phụ thuộc
+---
 
-Các `.cmd` chạy được từ **CMD hoặc PowerShell**. PowerShell chặn `npm.ps1` thì dùng `npm.cmd`; không đổi execution policy toàn hệ thống. Có wrapper `.ps1` cho máy đã cho phép chạy script, nhưng không bắt buộc.
+## Mô hình huấn luyện sẵn đi kèm
+
+Repository bao gồm sẵn **2 mô hình native** đã được huấn luyện trên tập **DikeDataset** (5-Fold Stratified Cross-Validation, tối ưu siêu tham số bằng Optuna TPE, tổng dung lượng thư mục `models/` chỉ ~3.5 MB):
+
+| Model ID | Thuật toán | Số chiều | Ngưỡng (Threshold) | Accuracy | Precision | Recall | F1-Score | FPR | ROC-AUC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `catboost-full-44008a8f8f` | CatBoost `1.2.8` | 2.269 | `0.3371` | 99.84% | 99.91% | 99.91% | 99.91% | 0.78% | 0.99993 |
+| `lightgbm-full-63b3435e11` | LightGBM `4.6.0` | 2.269 | `0.0626` | 99.88% | 99.87% | 100.00% | 99.94% | 1.17% | 0.99996 |
+
+> *Ghi chú:* Các chỉ số trên là kết quả **Out-of-Fold (OOF) validation** trên 7.738 mẫu DikeDataset dùng để chọn siêu tham số và ngưỡng phân loại (lưu đầy đủ trong từng `models/<model_id>/manifest.json`). Không nên diễn giải trực tiếp thành hiệu năng trên tập kiểm thử độc lập mới.
+
+---
+
+## Cấu trúc dự án
+
+```text
+PElabSecurity/
+├── backend/pelab/          # Backend FastAPI: API, trích xuất PE, suy luận, TreeSHAP, worker, SQLite
+├── frontend/               # Giao diện web React + TypeScript + Vite + Tailwind CSS + Recharts
+├── models/                 # Các mô hình CatBoost & LightGBM đã huấn luyện sẵn (manifest, schema, model)
+├── research/               # Pipeline nghiên cứu: audit dữ liệu, chia tập, huấn luyện Optuna, đánh giá, CLI
+├── configs/                # Schema đặc trưng (pe_fusion5_v1.json), JSON Schemas và cấu hình thực nghiệm
+├── scripts/                # Các script cài đặt, khởi chạy backend/frontend/demo, kiểm thử và đóng gói
+├── tests/                  # Bộ kiểm thử tự động pytest (API, contracts, extraction, SHAP, worker, metrics)
+├── docs/                   # Tài liệu kỹ thuật (API, schema, nghiên cứu, bảo mật, VMware, Python Windows)
+├── data/                   # Thư mục lưu SQLite và kết quả thực nghiệm cục bộ (được ignore khỏi Git)
+├── artifacts/              # Thư mục lưu log kiểm chứng cục bộ (được ignore khỏi Git)
+├── run_training.ps1        # Script PowerShell hỗ trợ tự động hóa quy trình huấn luyện & đánh giá
+├── requirements-*.lock     # Các tệp khóa phiên bản thư viện Python (web, inference, research, dev)
+├── pyproject.toml          # Khai báo dự án Python và cấu hình pytest
+└── .env.example            # Mẫu file cấu hình biến môi trường
+```
+
+---
+
+## Cài đặt & Chạy nhanh
+
+### Yêu cầu hệ thống
+
+- **Hệ điều hành:** Windows 11 x64 (hoặc Windows 10 x64)
+- **Python:** **3.11 x64** *(khuyến nghị đúng nhánh 3.11 để tương thích hoàn toàn với các khóa thư viện ML/SHAP/thrember)*
+- **Node.js:** `>= 22.12` (kèm `npm`, dùng để phát triển hoặc build giao diện)
+- Không yêu cầu GPU hay quyền Administrator.
+
+### Bước 1: Tải mã nguồn và cài đặt môi trường
+
+Mở **PowerShell** hoặc **CMD** tại thư mục gốc dự án:
 
 ```powershell
+git clone https://github.com/DihDyyy/PElabSecurity.git
+cd PElabSecurity
+
+# Cài đặt môi trường ảo Python (.venv) và thư viện frontend
 .\scripts\setup.cmd dev
+
+# Tạo tệp cấu hình môi trường từ mẫu
 Copy-Item .env.example .env
 ```
 
-Setup tạo `.venv` nếu chưa có; venv đã có phải đúng **3.11 x64 và không dùng system-site-packages**. Không xóa venv cũ. Setup cài exact version pins và nguồn thrember tại commit đã ghim, chạy `pip check`, `inspect-schema`, preflight/TreeSHAP trong RAM, rồi `npm ci`. Mọi lệnh cài chỉ tải thư viện; không gọi downloader dữ liệu/model. Giữ locks và `frontend/package-lock.json` khi chuyển máy.
+> Nếu máy bạn cài Python 3.11 ở đường dẫn riêng hoặc dùng tên venv khác (ví dụ `.venv311`), hãy khai báo trước khi chạy:
+> ```powershell
+> $env:PELAB_PYTHON = "C:\Path\To\Python311\python.exe"
+> $env:PELAB_VENV   = ".venv311"
+> ```
 
-Chọn interpreter và một venv khác nếu cần (biến đặt trong terminal, không sửa PATH):
+### Bước 2: Chạy ứng dụng
 
-```powershell
-$env:PELAB_PYTHON='C:\Tools\Python311\python.exe'
-$env:PELAB_VENV='.venv-311'
-.\scripts\setup.cmd dev
-.\scripts\preflight.cmd --profile dev
-.\scripts\acceptance.cmd
-```
-
-Đường dẫn interpreter là ví dụ, thay bằng nơi bạn đã cài Python 3.11 x64. Mọi script backend/demo/test/export dùng `PELAB_VENV` này. Repository hiện tại đã có `.venv311` được kiểm chứng; đặt `PELAB_VENV=.venv311` trong **mỗi terminal mới** để sử dụng lại. Có thể dùng `setup.cmd dev --venv "đường dẫn khác"`, sau đó đặt `PELAB_VENV` cùng giá trị trước các lệnh khởi động. Khi thiếu 3.11, setup dừng sớm với `BLOCKED_ENVIRONMENT`, không tự dùng 3.14. Hướng dẫn cài từ nguồn chính thức, log nghiệm thu và wheelhouse offline: [docs/windows-python.md](docs/windows-python.md).
-
-Nếu đã có Python 3.11 x64, đặt `PELAB_PYTHON` như trên và bỏ bước cài runtime. Nếu manager/winget đều chưa có, dùng **full installer chính thức đã tải sẵn**, ngoài repository:
+**Cách 1 — Chạy chế độ Demo (1 lệnh duy nhất, gọn nhất):**
 
 ```powershell
-.\scripts\install-python311.cmd --installer "D:\PELabSetup\python-3.11.9-amd64.exe" --target "D:\PELabTools\Python311"
-if ($LASTEXITCODE -ne 0) { throw 'Chưa cài/xác minh được runtime; xem log.' }
-$env:PELAB_PYTHON='D:\PELabTools\Python311\python.exe'
-$env:PELAB_VENV='.venv311'
-.\scripts\setup.cmd dev --ml-only --wheelhouse "D:\PELabSetup\wheels-311"
-.\scripts\verify-ml.cmd --regression
-```
-
-Các đường dẫn/tệp là ví dụ do người vận hành chuẩn bị, không được sản phẩm cung cấp. Bộ cài EXE phải có chữ ký Windows **Valid** của Python Software Foundation và product/version 3.11; có thể thêm `--sha256` để đối chiếu checksum chính thức. Cài per-user, không đổi PATH hoặc launcher toàn hệ thống; target đã có không bị xóa. Nếu có mạng và muốn pip tải thư viện, bỏ `--wheelhouse`. Nếu đã có Install Manager, `install-python311.cmd` không cần installer; alias lỗi có thể đặt `PELAB_PYMANAGER` hoặc `--manager` tới executable đã xác minh từ gói đăng ký. MSIX cục bộ được hỗ trợ với SHA-256 và kiểm tra ký của Windows, xem [ml-environment.md](docs/ml-environment.md).
-
-Bootstrap dùng Python hiện có chỉ để chạy công cụ stdlib chọn/cài runtime; nó không dùng 3.14 làm stack ML. Ưu tiên executable cấu hình, sau đó manager qua alias/đăng ký gói, launcher, registry 3.11 và vị trí chuẩn có giới hạn; không tự tải khi chỉ tìm. Nhánh `--ml-only` dùng pins dev hiện có, pip check và hai node pytest thật, chưa inspect-schema/npm/thrember. Wheelhouse profile `ml` không yêu cầu thrember; kiểm tra checksum, wheel tags Windows x64/CPython 3.11 và toàn bộ dependency closure trước pip. Sau đó chạy `setup.cmd dev` cùng venv khi cần toàn bộ extractor/web.
-
-`verify-ml.cmd` (hoặc `preflight.cmd --ml-only`) ghi phiên bản distribution/module, native import và JUnit riêng từng backend; không bị chặn bởi việc chưa có model/schema runtime. Test 0 bài hoặc skipped không được tính passed. `--regression` chỉ chạy toàn bộ backend sau khi cả hai bài ML đạt. Log ở `artifacts/acceptance/<run>`; thiếu môi trường trả exit 3 và ghi blocked. Xem [hướng dẫn ML riêng](docs/ml-environment.md).
-
-Nếu chỉ cần mở web/API trống với ít thư viện:
-
-```powershell
-.\scripts\setup.cmd web
-```
-
-Profile `web` cố ý không có extractor/model stack; readiness ghi đúng thiếu tính năng. Chuyển sang `dev` hoặc `runtime` để cài trích xuất, suy luận và SHAP.
-
-Các lớp khóa:
-
-| File | Vai trò |
-|---|---|
-| requirements-web.lock | FastAPI/Pydantic/Uvicorn/SQLite trong stdlib, NumPy, pefile |
-| requirements-inference.lock | Web + thrember dependencies, LightGBM/CatBoost/SHAP |
-| requirements-research.lock | Inference + Optuna/study dependencies |
-| requirements-dev.lock | Research + pytest/httpx |
-| requirements-thrember.lock | Nguồn thư viện chính thức tại commit cụ thể |
-| requirements-build.lock | Build tooling được ghim cho nguồn thrember |
-
-Python pins: FastAPI 0.128.0, Pydantic 2.13.4, pefile 2024.8.26, NumPy 2.2.6, scikit-learn 1.6.1, LightGBM 4.6.0, CatBoost 1.2.8, Optuna 4.3.0, SHAP 0.48.0. Nguồn EMBER2024: `0ef753e81d98bf209f71b03cd331dfc190b5b54d`. Phiên bản cài thực tế, native imports và `pip check` trên 3.11.9 đã khớp; lượt mới tái dùng venv người dùng đã thiết lập, không nhận là một lần cài sạch mới. Không đổi locks/schema để làm test đạt.
-
-### 3. Development tại localhost
-
-Mở hai terminal tại gốc dự án:
-
-```powershell
-$env:PELAB_VENV='.venv311'
-.\scripts\start-backend.cmd
-```
-
-```powershell
-$env:PELAB_VENV='.venv311'
-.\scripts\start-frontend.cmd
-```
-
-Mở **http://127.0.0.1:5173** bằng trình duyệt trên máy thật. Backend ở **http://127.0.0.1:8000**. Chỉ bind `127.0.0.1`, CORS development chỉ cho origin `http://127.0.0.1:5173`. Không tunnel, public host hoặc cloud.
-
-Nếu dùng venv đã nghiệm thu, thêm `$env:PELAB_VENV='.venv311'` trước lệnh start ở **cả hai terminal**, đứng tại root dự án. Dừng bằng `Ctrl+C` trong đúng terminal của dịch vụ. Trước demo, dừng backend development để giải phóng cổng 8000; không kill toàn bộ Python/Node trên máy.
-
-```powershell
-.\scripts\check-readiness.cmd
-.\scripts\test.cmd
-.\scripts\acceptance.cmd
-```
-
-Kiểm tra tổng quan: lịch sử và experiment runs bằng 0, registry trống, không có nhãn mặc định. Không có model thì metadata vẫn dùng được **khi extractor đã cài đúng**. Nếu extractor cũng thiếu, UI giữ chức năng kiến thức/lịch sử trống và giải thích lý do nút phân tích chưa sẵn sàng.
-
-Không cần chuẩn bị PE để thực hiện cài, đọc cấu hình, kiểm thử phần mềm và build. Trên máy thật chỉ chọn tệp **đã biết lành tính do bạn chủ động cung cấp**, hoặc JSON đặc trưng có provenance. Không lấy tệp Windows làm mẫu tự động. Chuyển sang VM trước khi tiếp nhận tệp chưa rõ an toàn.
-
-### 4. Build và chạy demo trên máy thật
-
-```powershell
-$env:PELAB_VENV='.venv311'
 .\scripts\build.cmd
 .\scripts\start-demo.cmd
 ```
 
-Dừng backend development bằng `Ctrl+C` trước khi chạy demo cùng cổng. Mở **http://127.0.0.1:8000**. Frontend build, kiến thức, icons và system font dùng được offline. Node không cần chạy trong chế độ này. Không có model vẫn mở được web.
+Sau đó mở trình duyệt tại: **http://127.0.0.1:8000**
 
-Setup/acceptance nay in tên bước, thời điểm, output UTF-8 trực tiếp và kết quả/mã thoát. Khi process im lặng, có heartbeat mỗi 12 giây với tên bước/thời gian; không có phần trăm giả. Log vẫn lưu cùng run, thêm `*.command.json` cho exit/timeout/hủy. `Ctrl+C` ghi cancelled và truyền KeyboardInterrupt; chỉ cây process của command được dọn bằng Windows Job Object.
+**Cách 2 — Chạy chế độ Phát triển (Development, hỗ trợ hot-reload giao diện):**
+
+Mở **2 cửa sổ terminal** tại thư mục gốc dự án:
+
+```powershell
+# Terminal 1 — Backend FastAPI (http://127.0.0.1:8000)
+.\scripts\start-backend.cmd
+```
+
+```powershell
+# Terminal 2 — Frontend Vite (http://127.0.0.1:5173)
+.\scripts\start-frontend.cmd
+```
+
+Mở trình duyệt tại: **http://127.0.0.1:5173** *(nhấn `Ctrl+C` trong từng cửa sổ để dừng).*
+
+### Bước 3: Kiểm tra trạng thái sẵn sàng & Chạy kiểm thử
+
+```powershell
+# Kiểm tra backend, extractor, schema và model đã sẵn sàng chưa
+.\scripts\check-readiness.cmd --require-model
+
+# Chạy toàn bộ bộ kiểm thử tự động (backend pytest + frontend tests)
+.\scripts\test.cmd
+```
+
+---
 
 ## Cấu hình môi trường
 
-Đọc `.env.example`; đường dẫn tương đối được tính từ **project root**, không theo thư mục terminal. Các biến môi trường đã đặt có ưu tiên hơn `.env`.
+Sao chép `.env.example` thành `.env` và tùy chỉnh nếu cần (đường dẫn tương đối được tính từ thư mục gốc dự án):
 
-| Biến | Mặc định | Ý nghĩa |
+| Biến môi trường | Mặc định | Mô tả |
 |---|---|---|
-| PELAB_MODE | development | development hoặc demo |
-| PELAB_DATA_DIR | ./data | SQLite và experiments do người dùng chạy tạo |
-| PELAB_MODEL_DIR | ./models | Chỉ model native tin cậy |
-| PELAB_SCHEMA_FILE | ./configs/pe_fusion5_v1.json | Snapshot schema sau inspect-schema |
-| PELAB_ENVIRONMENT | host-known-benign | host-known-benign hoặc vm-isolated; khai báo của người vận hành, không tự phát hiện VM |
-| PELAB_MAX_UPLOAD_MIB | 20 | Giới hạn file; JSON đặc trưng tối đa thêm 2 MiB |
-| PELAB_TIMEOUT_SECONDS | 120 | Timeout process phân tích |
-| PELAB_WORKERS | 2 | Số process tác vụ đồng thời |
-| PELAB_MAX_QUEUED | 8 | Số chỗ chờ ngoài workers |
-| PELAB_STORE_VECTOR | false | Có lưu vector kết quả vào SQLite không |
+| `PELAB_MODE` | `development` | Chế độ chạy: `development` hoặc `demo` (phục vụ luôn frontend đã build) |
+| `PELAB_ENVIRONMENT` | `host-known-benign` | Khai báo môi trường vận hành: `host-known-benign` hoặc `vm-isolated` |
+| `PELAB_MODEL_DIR` | `./models` | Thư mục chứa các mô hình native đã huấn luyện |
+| `PELAB_DATA_DIR` | `./data` | Thư mục lưu cơ sở dữ liệu SQLite và kết quả thực nghiệm |
+| `PELAB_SCHEMA_FILE` | `./configs/pe_fusion5_v1.json` | Tệp đặc tả schema 2.269 đặc trưng tĩnh |
+| `UPLOAD_TMP_DIR` | `E:\PEInsightData\tmp` | Thư mục tạm chứa tệp upload trong quá trình phân tích *(nên đặt phù hợp với ổ đĩa máy bạn, ví dụ `./data/tmp`)* |
+| `PELAB_MAX_UPLOAD_MIB` | `20` | Giới hạn kích thước tệp PE tối đa (MiB) |
+| `PELAB_TIMEOUT_SECONDS` | `120` | Thời gian tối đa (giây) cho mỗi lượt phân tích trong worker |
+| `PELAB_WORKERS` | `2` | Số worker process chạy song song |
+| `PELAB_MAX_QUEUED` | `8` | Số tác vụ tối đa chờ trong hàng đợi |
+| `PELAB_STORE_VECTOR` | `false` | Bật `true` nếu muốn lưu thêm vector đặc trưng vào SQLite |
 
-Seed, folds, số trials, label policy và tiêu chí giảm chiều: `configs/research.json`. Không đặt đường dẫn dataset trong browser. Dataset paths chỉ qua CLI local.
+---
 
-## B. Xuất gói và chuyển vào VMware
+## API chính & Kiểm thử
 
-### 1. Xuất ở máy thật
+Backend cung cấp REST API cục bộ tại `http://127.0.0.1:8000/api` (OpenAPI JSON tại `/api/openapi.json`; chi tiết xem [docs/api.md](docs/api.md)):
 
-```powershell
-.\scripts\export-source.cmd
-.\scripts\export-runtime.cmd
-```
-
-Kết quả: `release/pe-insight-lab-source.zip`, `release/pe-insight-lab-runtime.zip` và báo cáo `.audit.json` tương ứng. Cả hai dùng allowlist, quét chữ ký/nội dung PE/OLE, archive lồng, chuỗi mã hóa dài và cấu hình/đường dẫn riêng. Không mang `.venv`, node_modules, dữ liệu, uploads, DB/history hoặc `.env`.
-
-Audit mới ghi SHA-256/kích thước ZIP, kiểm tra đường dẫn/entry trùng trên Windows và đối chiếu checksum mọi entry với `package-manifest.json`. Sau export, thử chuyển đường dẫn bằng `scripts\acceptance.cmd --runtime-package .\release\pe-insight-lab-runtime.zip`; có thể dùng `python -m scripts.portable_check --help` để chỉ chạy relocation. Bằng chứng đầy đủ có trong `artifacts/acceptance/<run>/status.json`; [docs/acceptance-status.json](docs/acceptance-status.json) là bản bàn giao đã loại đường dẫn máy phát triển. Relocation dùng dependencies hiện có, không phải cài sạch hay VMware.
-
-Gói source để phát triển/build lại, không mang `frontend/dist`. Gói runtime có `frontend/dist`, backend, contracts/research code, locks, configs, scripts, docs; không cần Node khi demo. Runtime không chứa frontend source/tests; muốn phát triển dùng gói source.
-
-Mặc định không mang model. Sau khi huấn luyện và kiểm tra thật, có thể chuyển riêng thư mục model + schema hoặc **chủ động** đưa model ID vào runtime:
-
-```powershell
-.\scripts\export-runtime.cmd --include-model MODEL_ID_DA_HUAN_LUYEN
-```
-
-Lựa chọn này kiểm tra native file, manifest, schema, class mapping, feature count và training manifest trước khi copy. Không nạp pickle/joblib hoặc model từ URL. Khi không có model, không dùng model thay thế để đóng gói.
-
-### 2. Cài mới trong VM
-
-Chép gói sạch khi VM còn ở giai đoạn thiết lập. Giải nén đến thư mục bất kỳ có quyền ghi. Cài Python 3.11 x64 riêng trong VM. **Không sao chép `.venv`/node_modules từ host.** Cài đủ phụ thuộc khi còn mạng:
-
-```powershell
-.\scripts\setup.cmd runtime
-Copy-Item .env.example .env
-```
-
-Chỉnh `.env` trong VM: `PELAB_MODE=demo`, `PELAB_ENVIRONMENT=vm-isolated`, và đường dẫn data/model **của VM**. Giữ mẫu/dữ liệu nghiên cứu ngoài thư mục phát hành. Model native riêng nếu có đặt vào thư mục tin cậy đã cấu hình. Nếu schema/model được chuyển từ host, giữ nguyên và đối chiếu với kết quả inspect-schema; **không bắt buộc huấn luyện lại chỉ vì chuyển môi trường**.
-
-```powershell
-.\scripts\start-demo.cmd
-```
-
-Trong terminal khác của VM:
-
-```powershell
-.\scripts\check-readiness.cmd
-.\scripts\check-readiness.cmd --require-model
-.\.venv\Scripts\python.exe -m research.cli check-model --model .\models\MODEL_ID_DA_HUAN_LUYEN
-```
-
-`--require-model` trả exit code khác 0 nếu chưa có model; đó là trạng thái đúng. Kiểm tra frontend built, schema ID/hash, version, class order [0,1], mask và provenance. Chỉ tiếp tục demo suy luận sau khi các điều kiện này đạt.
-
-### 3. Snapshot, cô lập và ghi hình
-
-Theo [docs/vmware.md](docs/vmware.md), tạo snapshot sạch sau cài/kiểm tra; cấu hình cô lập trước khi người vận hành đưa mẫu mã độc riêng vào. Cả frontend/backend/model/tệp đầu vào và worker phải ở trong VM. Mở **http://127.0.0.1:8000 trong trình duyệt VM**. Browser trong VM không gửi mẫu về backend còn ở host. Localhost luôn trỏ về môi trường của browser.
-
-Host có thể ghi hình **cửa sổ VMware** theo [docs/demo-video.md](docs/demo-video.md), không cần thực thi mẫu. VM không bảo đảm an toàn tuyệt đối. Không tự tắt antivirus hoặc yêu cầu thay đổi execution policy/quyền Administrator.
-
-History ở host không thành kết quả mới của VM. Nếu chuyển báo cáo cũ để trình bày, giữ provenance và ghi rõ nơi/thời điểm đã phân tích. Các gói mặc định không chuyển history.
-
-## Bắt đầu nghiên cứu khi đã có dữ liệu riêng
-
-Toàn bộ CLI có `--help`, xem [docs/research.md](docs/research.md). Không có đường dẫn tải mẫu trong script. Ví dụ dưới đây là đường dẫn do bạn **tự thay thế**, không phải thư mục/mẫu được sản phẩm cung cấp.
-
-1. Trong VM, khai báo `vm-isolated`, audit Dike bằng CSV `hash,malice`, lọc PE hợp lệ và khử trùng.
-2. Extract ra `.npz` ngoài dự án, tạo split; train `--algorithm both`.
-   Nếu đã có đặc trưng Dike thật, dùng `import-dike-features` với JSONL và provenance/schema/label policy để tạo artifact, không cần PE gốc; xem [quy trình nghiên cứu](docs/research.md).
-3. Đọc validation/TPE, chạy global SHAP, ablation, reduce. Chốt model/mask/threshold.
-4. Chuẩn hóa raw/vector EMBER2024 riêng, khử hash với toàn bộ Dike; đánh giá holdout và EMBER độc lập bằng model đã chốt.
-5. `check-model`, đặt artifact/schema đúng `PELAB_MODEL_DIR`, khởi động lại backend để làm mới schema/extractor; registry quét model khi đọc API.
-
-```powershell
-.\.venv\Scripts\python.exe -m research.cli show-config
-.\.venv\Scripts\python.exe -m research.cli inspect-schema --layout-output .\configs\thrember-default-layout.json
-.\.venv\Scripts\python.exe -m research.cli audit-dike --help
-.\.venv\Scripts\python.exe -m research.cli train --help
-```
-
-Không đưa SHA-256/tên/đường dẫn/nhãn vào vector. Không dùng EMBER để chọn đặc trưng, background selection, Optuna, calibration hoặc chọn threshold. Điểm chưa calibration được hiển thị đúng là score.
-
-## Lỗi thường gặp
-
-| Mã/tình huống | Cách xử lý |
+| Method & Endpoint | Chức năng |
 |---|---|
-| MODEL_NOT_READY | Chưa có model hoặc artifact không hợp lệ; xem registry và `check-model` |
-| EXTRACTOR_NOT_READY | Cài profile dev/runtime theo locks; chạy inspect-schema; backend vẫn mở web |
-| SCHEMA_MISMATCH | So sánh commit, versions, schema hash và mask; không chèn/cắt vector |
-| INVALID_PE | MZ/offset/chữ ký/headers/sections không hợp lệ; không thử chạy tệp |
-| FILE_TOO_LARGE | Chọn tệp trong giới hạn hoặc quản trị cấu hình có chủ đích |
-| ANALYSIS_TIMEOUT | Worker đã bị kết thúc; tệp tạm dọn; tăng timeout có cân nhắc trong VM |
-| EXPLANATION_FAILED | Prediction có thể còn; không có chart SHAP thay thế |
-| QUEUE_FULL | Chờ tác vụ đang chạy; số slot có giới hạn |
-| Cổng 8000/5173 bận | Dừng dịch vụ của phiên trước bằng Ctrl+C; không mở bind Internet |
-| VM không thấy web | Chạy backend và browser **cùng VM**; không dùng localhost host |
-| numpy/shap wheel không khớp | Tạo Python 3.11 x64 mới, dùng locks; không copy venv |
-| BLOCKED_ENVIRONMENT | Đặt PELAB_PYTHON đúng 3.11 x64; giữ venv cũ và chọn PELAB_VENV mới; xem windows-python.md |
-| Schema đã tồn tại khác hash | Không ghi đè tự động. Kiểm tra source/versions/model rồi mới chủ động inspect-schema --replace |
-| npm.ps1 bị chặn | Dùng npm.cmd hoặc các script .cmd từ PowerShell |
+| `GET /api/health` | Kiểm tra tiến trình backend đang hoạt động |
+| `GET /api/readiness` | Kiểm tra trạng thái sẵn sàng của extractor, schema và model |
+| `GET /api/schema` | Trả về thông tin schema `pe_fusion5_v1` (2.269 đặc trưng, 5 nhóm) |
+| `GET /api/models` | Liệt kê các mô hình hợp lệ trong `PELAB_MODEL_DIR` |
+| `POST /api/analyses` | Tải tệp PE lên để phân tích bất đồng bộ |
+| `POST /api/analyses/features` | Gửi vector đặc trưng dạng JSON để dự đoán |
+| `GET /api/analyses` | Lấy danh sách lịch sử phân tích (có lọc và phân trang) |
+| `GET /api/analyses/{id}` | Xem chi tiết một kết quả phân tích |
+| `GET /api/analyses/{id}/explanation` | Lấy dữ liệu giải thích TreeSHAP của lượt phân tích |
+| `GET /api/analyses/{id}/report` | Xuất báo cáo kết quả phân tích |
+| `DELETE /api/analyses/{id}` | Xóa bản ghi phân tích khỏi lịch sử |
+| `GET /api/experiments` | Liệt kê các lượt chạy thử nghiệm / đánh giá |
+
+---
+
+## Huấn luyện lại & Nghiên cứu
+
+Toàn bộ pipeline nghiên cứu (audit dữ liệu, trích xuất `.npz`, chia tập chống rò rỉ dữ liệu, huấn luyện Optuna, tính Global SHAP, ablation và đánh giá trên tập độc lập) được đóng gói trong `research.cli`:
+
+```powershell
+# Xem danh sách đầy đủ các lệnh nghiên cứu
+.\.venv\Scripts\python.exe -m research.cli --help
+
+# Xem cấu hình thực nghiệm hiện tại (configs/research.json)
+.\.venv\Scripts\python.exe -m research.cli show-config
+
+# Kiểm tra tính toàn vẹn của một thư mục model
+.\.venv\Scripts\python.exe -m research.cli check-model --model .\models\catboost-full-44008a8f8f
+```
+
+Ngoài ra, bạn có thể tham khảo kịch bản tự động hóa trong `run_training.ps1` và tài liệu chi tiết tại [docs/research.md](docs/research.md).
+
+---
+
+## Lưu ý an toàn khi kiểm thử mã độc
+
+- **Trên máy thật (Host):** Chỉ sử dụng các tệp PE **đã biết chắc chắn lành tính** hoặc tệp JSON đặc trưng để kiểm thử phần mềm.
+- **Khi phân tích mẫu nghi ngờ / mã độc thực tế:** Bắt buộc chạy toàn bộ ứng dụng (backend, frontend, trình duyệt và bộ mẫu) bên trong **máy ảo cô lập mạng** (ví dụ VMware Workstation đã tạo snapshot sạch trước đó, đặt `PELAB_ENVIRONMENT=vm-isolated`). Xem thêm hướng dẫn tại [docs/vmware.md](docs/vmware.md) và [docs/threat-model.md](docs/threat-model.md).
+
+---
+
+## Tài liệu kỹ thuật chi tiết
+
+| Tài liệu | Nội dung |
+|---|---|
+| [docs/api.md](docs/api.md) | Mô tả chi tiết các endpoint REST API và mã lỗi |
+| [docs/schema.md](docs/schema.md) | Chi tiết schema đặc trưng `pe_fusion5_v1` (2.269 chiều) |
+| [docs/research.md](docs/research.md) | Phương pháp nghiên cứu, huấn luyện, Optuna, SHAP và ablation |
+| [docs/reproducibility.md](docs/reproducibility.md) | Hướng dẫn tái lập kết quả thực nghiệm |
+| [docs/threat-model.md](docs/threat-model.md) | Mô hình đe dọa và nguyên tắc cô lập an toàn |
+| [docs/vmware.md](docs/vmware.md) | Quy trình thiết lập và vận hành an toàn trong VMware |
+| [docs/windows-python.md](docs/windows-python.md) | Cài đặt Python 3.11 x64 trên Windows |
+| [docs/ml-environment.md](docs/ml-environment.md) | Môi trường ML và cài đặt offline qua wheelhouse |
+| [docs/references.md](docs/references.md) | Tài liệu tham khảo học thuật và nguồn công cụ |
+| [docs/third-party.md](docs/third-party.md) | Danh sách thư viện bên thứ ba và giấy phép |
